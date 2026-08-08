@@ -706,6 +706,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <h1 id="ui-title" class="dog-name"><span id="ui-name"></span></h1>
     <p class="dog-breed"><span id="ui-breed"></span></p>
     <div class="lost-pill" id="ui-lost-pill" style="display:none">🚨 May be lost &mdash; please help!</div>
+    <button id="ui-poster-btn" class="btn btn-coral" style="display:none;margin-top:10px" onclick="openPoster()">📢 Share missing poster</button>
 
     <!-- mini flower row under profile -->
     <div class="flower-row">
@@ -774,6 +775,12 @@ document.addEventListener('DOMContentLoaded', function() {
       <div id="ui-passport-wrap" style="display:none;text-align:center;padding:14px 0 4px">
         <button class="btn" onclick="openPassport()" style="background:#351805;color:#f8c000;border:3px solid #351805;box-shadow:3px 3px 0 rgba(0,0,0,.25);font-size:16px;padding:13px 24px">📄 Download info card</button>
         <p style="font-size:12px;color:#7a4018;margin:6px 0 0">Opens a print-friendly summary you can save as a PDF</p>
+      </div>
+
+      <!-- Vet / travel card button -->
+      <div id="ui-vetcard-wrap" style="display:none;text-align:center;padding:4px 0 14px">
+        <button class="btn" onclick="openVetCard()" style="background:#20b090;color:#fff;border:3px solid #351805;box-shadow:3px 3px 0 rgba(0,0,0,.25);font-size:16px;padding:13px 24px">🏥 Download vet &amp; travel card</button>
+        <p style="font-size:12px;color:#7a4018;margin:6px 0 0">For kennels, groomers, vets and travel &mdash; vaccination, microchip &amp; vet info</p>
       </div>
 
     </div>
@@ -957,6 +964,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Lost mode
     if (d.lostMode) {
       document.getElementById("ui-lost-pill").style.display = "";
+      document.getElementById("ui-poster-btn").style.display = "";
       document.body.style.setProperty("--teal", "#e02878");
       document.body.style.setProperty("--teal-dk", "#a81858");
       document.body.style.setProperty("--teal-lt", "#fce0ee");
@@ -1039,6 +1047,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Passport / info card button — always show once profile is loaded
     document.getElementById('ui-passport-wrap').style.display = '';
+    document.getElementById('ui-vetcard-wrap').style.display = '';
 
     // Personalise the finder button
     let foundNameEl = document.getElementById("ui-found-dog-name");
@@ -1066,6 +1075,16 @@ document.addEventListener('DOMContentLoaded', function() {
   function openPassport() {
     var id = new URLSearchParams(window.location.search).get('id');
     if (id) window.open(SCRIPT_URL + '?passport=' + encodeURIComponent(id), '_blank');
+  }
+
+  function openPoster() {
+    var id = new URLSearchParams(window.location.search).get('id');
+    if (id) window.open(SCRIPT_URL + '?poster=' + encodeURIComponent(id), '_blank');
+  }
+
+  function openVetCard() {
+    var id = new URLSearchParams(window.location.search).get('id');
+    if (id) window.open(SCRIPT_URL + '?vetcard=' + encodeURIComponent(id), '_blank');
   }
 
   function switchTab(id) {
