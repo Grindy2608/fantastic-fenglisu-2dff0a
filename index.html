@@ -438,6 +438,7 @@
     .btn-sage   { background: var(--sage); }
     .btn-purple { background: var(--purple); }
     .btn-sky    { background: var(--sky); }
+    .pip-loc-btn { animation: pipLocPulse 1.8s ease-in-out infinite; } @keyframes pipLocPulse { 0%, 100% { box-shadow: 4px 4px 0 var(--brown); } 50% { box-shadow: 4px 4px 0 var(--brown), 0 0 0 7px rgba(48,168,224,.30); } }
     .btn-cream  { background: var(--card); color: var(--brown); }
     .btn-wa     { background: #25d366; }
     .btn-insta  { background: linear-gradient(135deg,#f58529,#dd2a7b 50%,#8134af); }
@@ -1087,9 +1088,7 @@ document.addEventListener('DOMContentLoaded', function() {
   <div style="background:#fffdf2;border:3px solid #351805;border-radius:20px;box-shadow:6px 6px 0 #351805;max-width:420px;margin:40px auto;padding:24px">
     <h2 style="font-family:'Fredoka One',cursive;font-size:26px;color:#e02878;margin:0 0 4px">You found <span id="ui-modal-dog-name">them</span>! 🐾</h2>
     <p style="font-size:14px;color:#7a4018;margin-bottom:6px">Leave your details and we'll alert the owner immediately.</p>
-    <button id="foundLocBtn" onclick="requestFinderLocation()" style="display:block;width:100%;margin-bottom:14px;padding:11px 16px;font-family:'Fredoka One',cursive;font-size:16px;color:#20b090;background:#e8faf4;border:2.5px solid #20b090;border-radius:12px;box-shadow:3px 3px 0 #0e7a55;cursor:pointer;text-align:left">
-      📍 Share my location with the owner <span style="font-size:13px;font-weight:400;font-family:'Nunito',sans-serif">(optional but really helpful)</span>
-    </button>
+    <button id="foundLocBtn" class="btn btn-sky pip-loc-btn" onclick="requestFinderLocation()" style="margin-bottom:14px">📍 Share my location with the owner<div style="font-size:12px;font-weight:400;font-family:'Nunito',sans-serif;margin-top:3px;opacity:.9">(Optional — but really helps get them home fast)</div></button>
     <p id="foundLocStatus" style="font-size:13px;font-weight:700;margin-bottom:10px;margin-top:-8px;display:none"></p>
     <div style="display:flex;flex-direction:column;gap:12px">
       <div>
