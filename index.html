@@ -11,6 +11,7 @@
   <link rel="dns-prefetch" href="https://script.google.com">
   <link rel="dns-prefetch" href="https://script.googleusercontent.com">
   <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap" rel="stylesheet">
   <style>
     :root {
       --cream:     #f5ead5;
@@ -94,6 +95,175 @@
     .landing-feats { list-style: none; }
     .landing-feats li { font-size: 14px; font-weight: 700; color: var(--brown); margin: 7px 0; }
     .landing-cta { text-align: center; padding: 6px 18px 20px; }
+    .buy-price {
+      font-family: 'Fredoka One', cursive;
+      font-size: 22px;
+      color: var(--brown);
+      margin: 2px 0 0;
+    }
+    .buy-included,
+    .buy-snacks {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--brown-mid);
+      line-height: 1.45;
+      margin: 4px auto 0;
+      max-width: 320px;
+    }
+    .buy-snacks { margin-bottom: 14px; }
+
+    /* ── Custom bone-tag mockup (landing only) ── */
+    .tag-mockup {
+      margin: 12px 14px;
+      padding: 14px 14px 16px;
+      background: var(--teal-lt);
+      border: 3px solid var(--brown);
+      border-radius: var(--r);
+      box-shadow: 4px 4px 0 var(--brown);
+    }
+
+    .mockup-kicker {
+      font-family: 'Fredoka One', cursive;
+      font-size: 16px;
+      color: var(--brown);
+      margin: 0 0 4px;
+    }
+
+    .mockup-copy {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--brown-mid);
+      line-height: 1.45;
+      margin: 0 0 12px;
+    }
+
+    .mockup-stage {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #fffdf8;
+      border-radius: 12px;
+      padding: 8px 8px 4px;
+      margin: 0 0 14px;
+    }
+
+    .mockup-svg {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    .mockup-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mockup-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mockup-field > span,
+    .mockup-swatches legend {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--brown);
+      letter-spacing: 0.01em;
+    }
+
+    .mockup-field input {
+      width: 100%;
+      height: 44px;
+      border: 3px solid var(--brown);
+      border-radius: 10px;
+      background: var(--card);
+      color: var(--brown);
+      font-family: 'Nunito', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      padding: 0 12px;
+      box-shadow: 2px 2px 0 rgba(53,24,5,.12);
+      outline: none;
+    }
+
+    .mockup-field input:focus {
+      border-color: var(--teal-dk);
+      box-shadow: 0 0 0 3px rgba(32,176,144,.28);
+    }
+
+    .mockup-swatches {
+      border: 0;
+      padding: 0;
+      margin: 0;
+      min-width: 0;
+    }
+
+    .mockup-swatches legend {
+      padding: 0;
+      margin: 0 0 8px;
+    }
+
+    .mockup-swatch-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mockup-swatch {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 3px solid var(--brown);
+      background: var(--swatch, #ccc);
+      box-shadow: 2px 2px 0 rgba(53,24,5,.16);
+      cursor: pointer;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      flex: 0 0 auto;
+    }
+
+    .mockup-swatch[data-hex="#f8f8f6"] {
+      box-shadow: 2px 2px 0 rgba(53,24,5,.16), inset 0 0 0 1px rgba(53,24,5,.18);
+    }
+
+    .mockup-swatch.is-selected {
+      outline: 3px solid var(--teal);
+      outline-offset: 2px;
+      box-shadow: 2px 2px 0 var(--brown);
+    }
+
+    .mockup-swatch:focus-visible {
+      outline: 3px solid var(--teal-dk);
+      outline-offset: 2px;
+    }
+
+    .mockup-swatch-name {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .mockup-note {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--brown);
+      line-height: 1.4;
+      margin: 0;
+      padding: 8px 10px;
+      background: var(--gold-lt);
+      border-radius: 10px;
+    }
+
+    .mockup-note[hidden] { display: none; }
     #loadingScreen.active, #appScreen.active, #unregisteredScreen.active {
       display: block;
       animation: popIn .35s ease;
@@ -652,7 +822,94 @@ document.addEventListener('DOMContentLoaded', function() {
     <p class="landing-tagline">One tap of any phone shows your dog's profile, your contact details and a "help me get home" button. No app. No battery. No subscription.</p>
   </div>
 
+  <div class="tag-mockup" data-tag-mockup>
+    <p class="mockup-kicker">Preview your tag</p>
+    <p class="mockup-copy">Type a name and pick a tag colour and a text colour to see how it could look.</p>
+
+    <div class="mockup-stage">
+      <svg class="mockup-svg" viewBox="0 0 440 278" role="img" aria-labelledby="mockup-title" focusable="false">
+        <title id="mockup-title" data-mockup-label>Preview of a hot pink bone tag with the name Pip in white.</title>
+        <defs>
+          <linearGradient id="mockup-body-grad" x1="220" y1="16" x2="220" y2="260" gradientUnits="userSpaceOnUse">
+            <stop data-mockup-stop-light offset="0" stop-color="#ee72b0"/>
+            <stop data-mockup-stop-mid offset="0.45" stop-color="#e44f9c"/>
+            <stop data-mockup-stop-dark offset="1" stop-color="#c43c82"/>
+          </linearGradient>
+          <radialGradient id="mockup-hole-shade" cx="38%" cy="32%" r="72%">
+            <stop offset="0" stop-color="#4a3428"/>
+            <stop offset="0.55" stop-color="#241610"/>
+            <stop offset="1" stop-color="#120c09"/>
+          </radialGradient>
+          <filter id="mockup-tag-shadow" x="-15%" y="-8%" width="130%" height="130%">
+            <feDropShadow dx="0" dy="6" stdDeviation="4.5" flood-color="#351805" flood-opacity="0.22"/>
+          </filter>
+          <filter id="mockup-letter-raise" x="-15%" y="-20%" width="130%" height="160%">
+            <feOffset in="SourceAlpha" dx="0" dy="3.2" result="ex"/>
+            <feFlood data-mockup-ex-color flood-color="#d8d2ce" result="excol"/>
+            <feComposite in="excol" in2="ex" operator="in" result="extru"/>
+            <feOffset in="SourceAlpha" dx="0" dy="3.6" result="off"/>
+            <feGaussianBlur in="off" stdDeviation="1.4" result="blur"/>
+            <feFlood flood-color="#351805" flood-opacity="0.22" result="shcol"/>
+            <feComposite in="shcol" in2="blur" operator="in" result="shadow"/>
+            <feMerge>
+              <feMergeNode in="shadow"/>
+              <feMergeNode in="extru"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+          <mask id="mockup-body-mask">
+            <path d="M 220,36 C 268.28,36 327.24,16 362,16 A 64 64 0 0 1 412.43,119.4 C 400.12,135.16 400.12,140.84 412.43,156.6 A 64 64 0 0 1 362,260 C 327.24,260 268.28,240 220,240 C 171.72,240 112.76,260 78,260 A 64 64 0 0 1 27.57,156.6 C 39.88,140.84 39.88,135.16 27.57,119.4 A 64 64 0 0 1 78,16 C 112.76,16 171.72,36 220,36 Z" fill="#fff"/>
+            <circle cx="220" cy="62" r="8.2" fill="#000"/>
+          </mask>
+        </defs>
+
+        <g filter="url(#mockup-tag-shadow)">
+          <path data-mockup-body d="M 220,36 C 268.28,36 327.24,16 362,16 A 64 64 0 0 1 412.43,119.4 C 400.12,135.16 400.12,140.84 412.43,156.6 A 64 64 0 0 1 362,260 C 327.24,260 268.28,240 220,240 C 171.72,240 112.76,260 78,260 A 64 64 0 0 1 27.57,156.6 C 39.88,140.84 39.88,135.16 27.57,119.4 A 64 64 0 0 1 78,16 C 112.76,16 171.72,36 220,36 Z" fill="url(#mockup-body-grad)" mask="url(#mockup-body-mask)"/>
+        </g>
+        <ellipse cx="208" cy="108" rx="128" ry="30" fill="#fff" opacity="0.10" mask="url(#mockup-body-mask)"/>
+        <circle cx="220" cy="62" r="8.2" fill="url(#mockup-hole-shade)"/>
+        <circle cx="218.4" cy="59.8" r="1.7" fill="#fff" opacity="0.42"/>
+
+        <g filter="url(#mockup-letter-raise)">
+          <text data-mockup-text x="220" y="146" text-anchor="middle" dominant-baseline="middle"
+                font-family="'Bagel Fat One', 'Fredoka One', Nunito, sans-serif" font-weight="400" font-size="72"
+                fill="#f8f8f6" letter-spacing="-0.5">Pip</text>
+          <text data-mockup-nfc x="220" y="214" text-anchor="middle" dominant-baseline="middle"
+                font-family="'Bagel Fat One', 'Fredoka One', Nunito, sans-serif" font-weight="400" font-size="22"
+                fill="#f8f8f6">NFC - TAP ME</text>
+        </g>
+        <g data-mockup-hearts></g>
+        <text data-mockup-measure x="-400" y="-400" font-family="'Bagel Fat One', 'Fredoka One', Nunito, sans-serif"
+              font-weight="400" font-size="26" opacity="0" aria-hidden="true">Pip</text>
+      </svg>
+    </div>
+
+    <div class="mockup-controls">
+      <label class="mockup-field">
+        <span>Dog's name</span>
+        <input type="text" data-mockup-name maxlength="12" value="Pip" autocomplete="off" spellcheck="false" enterkeyhint="done">
+      </label>
+      <p class="mockup-note" data-mockup-length-note hidden>That name is a bit long for the tag. Try a shorter one so the letters stay easy to read.</p>
+
+      <fieldset class="mockup-swatches">
+        <legend>Tag colour</legend>
+        <div class="mockup-swatch-row" data-swatch-group="tag"></div>
+      </fieldset>
+
+      <fieldset class="mockup-swatches">
+        <legend>Text colour</legend>
+        <div class="mockup-swatch-row" data-swatch-group="text"></div>
+      </fieldset>
+
+      <p class="mockup-note" data-mockup-contrast-note hidden>The name may be hard to read on this colour combination.</p>
+    </div>
+  </div>
+
   <div class="landing-cta">
+    <a href="https://buy.stripe.com/6oUaEX3Yi11qaXid9zenS00" class="btn btn-coral" style="font-size:17px;padding:14px 34px">Buy now</a>
+    <p class="buy-price">£14.99</p>
+    <p class="buy-included">UK delivery included</p>
+    <p class="buy-snacks">Comes with some snacks for your little one, no matter how unlittle they are.</p>
     <a href="mailto:pipknowstheway@gmail.com?subject=I%20want%20a%20Pip%20Tag" class="btn btn-coral" style="font-size:17px;padding:14px 34px">Get your Pip Tag</a>
   </div>
 
@@ -1394,6 +1651,319 @@ document.addEventListener('DOMContentLoaded', function() {
   document.getElementById("feedbackModal").addEventListener("click", function(e){
     if (e.target === this) window.closeFeedbackModal();
   });
+})();
+</script>
+
+<!-- ══════════════════════════════════════════
+     LANDING TAG MOCKUP
+     Client-side preview only. Does not read or write ?id=,
+     does not change which screen is shown, and does not
+     store, post, or email the name or colours.
+══════════════════════════════════════════ -->
+<script>
+(function () {
+  var MAX_CHARS = 12;
+  var MIN_FONT = 26;
+  var MAX_FONT = 72;
+  var TEXT_MAX_WIDTH = 268;
+  var VIEW_FONT = "'Bagel Fat One', 'Fredoka One', 'Nunito', sans-serif";
+
+  var COLOURS = [
+    { name: 'Hot pink', hex: '#e44f9c' },
+    { name: 'Red',      hex: '#d43434' },
+    { name: 'Coral',    hex: '#f05848' },
+    { name: 'Orange',   hex: '#f07820' },
+    { name: 'Yellow',   hex: '#f0c430' },
+    { name: 'Green',    hex: '#4a8658' },
+    { name: 'Teal',     hex: '#1aa090' },
+    { name: 'Blue',     hex: '#61a2df' },
+    { name: 'Navy',     hex: '#2c4a7c' },
+    { name: 'Purple',   hex: '#7c48c0' },
+    { name: 'White',    hex: '#f8f8f6' },
+    { name: 'Black',    hex: '#2a2a2a' }
+  ];
+
+  var DEFAULTS = {
+    name: 'Pip',
+    tag: '#e44f9c',
+    text: '#f8f8f6'
+  };
+
+  var roots = document.querySelectorAll('[data-tag-mockup]');
+  if (!roots.length) return;
+
+  for (var r = 0; r < roots.length; r++) initMockup(roots[r]);
+
+  function initMockup(root) {
+    var nameInput = root.querySelector('[data-mockup-name]');
+    var lengthNote = root.querySelector('[data-mockup-length-note]');
+    var contrastNote = root.querySelector('[data-mockup-contrast-note]');
+    var tagRow = root.querySelector('[data-swatch-group="tag"]');
+    var textRow = root.querySelector('[data-swatch-group="text"]');
+    var svg = root.querySelector('.mockup-svg');
+    var label = root.querySelector('[data-mockup-label]');
+    var state = {
+      name: DEFAULTS.name,
+      tag: DEFAULTS.tag,
+      text: DEFAULTS.text
+    };
+
+    buildSwatches(tagRow, 'tag', state.tag, function (hex) {
+      state.tag = hex;
+      paint();
+    });
+    buildSwatches(textRow, 'text', state.text, function (hex) {
+      state.text = hex;
+      paint();
+    });
+
+    if (nameInput) {
+      nameInput.value = state.name;
+      nameInput.setAttribute('maxlength', String(MAX_CHARS));
+      nameInput.addEventListener('input', function () {
+        var next = sanitize(nameInput.value);
+        if (next !== nameInput.value) nameInput.value = next;
+        if (!nameFits(svg, next)) {
+          nameInput.value = state.name;
+          if (lengthNote) {
+            lengthNote.hidden = false;
+            lengthNote.textContent = 'That name is a bit long for the tag. Try a shorter one so the letters stay easy to read.';
+          }
+          return;
+        }
+        state.name = next;
+        if (lengthNote) lengthNote.hidden = true;
+        paint();
+      });
+    }
+
+    function paint() {
+      paintTag(svg, state);
+      if (label) {
+        var tagName = colourName(state.tag);
+        var textName = colourName(state.text);
+        var shown = state.name || 'your dog';
+        label.textContent = 'Preview of a ' + tagName.toLowerCase() + ' bone tag with the name ' + shown + ' in ' + textName.toLowerCase() + ', and the line NFC - TAP ME.';
+      }
+      if (contrastNote) {
+        var low = contrastRatio(state.tag, state.text) < 2;
+        contrastNote.hidden = !low;
+      }
+    }
+
+    var ready = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+    ready.then(function () { paint(); }).catch(function () { paint(); });
+    paint();
+
+    // The landing screen is hidden until ?id= routing picks it. Measure
+    // the letters again once the bone is actually on screen.
+    if (!root.getClientRects().length && window.MutationObserver) {
+      var shown = false;
+      var obs = new MutationObserver(function () {
+        if (shown || !root.getClientRects().length) return;
+        shown = true;
+        obs.disconnect();
+        paint();
+      });
+      obs.observe(document.body, { attributes: true, attributeFilter: ['class'], subtree: true });
+    }
+  }
+
+  function buildSwatches(row, group, selected, onPick) {
+    if (!row) return;
+    row.innerHTML = '';
+    for (var i = 0; i < COLOURS.length; i++) {
+      (function (c) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'mockup-swatch' + (c.hex === selected ? ' is-selected' : '');
+        btn.style.setProperty('--swatch', c.hex);
+        btn.setAttribute('data-hex', c.hex);
+        btn.setAttribute('aria-label', c.name);
+        btn.setAttribute('aria-pressed', c.hex === selected ? 'true' : 'false');
+        btn.title = c.name;
+        var tip = document.createElement('span');
+        tip.className = 'mockup-swatch-name';
+        tip.textContent = c.name;
+        btn.appendChild(tip);
+        btn.addEventListener('click', function () {
+          var buttons = row.querySelectorAll('.mockup-swatch');
+          for (var j = 0; j < buttons.length; j++) {
+            var on = buttons[j] === btn;
+            buttons[j].classList.toggle('is-selected', on);
+            buttons[j].setAttribute('aria-pressed', on ? 'true' : 'false');
+          }
+          onPick(c.hex);
+        });
+        row.appendChild(btn);
+      })(COLOURS[i]);
+    }
+  }
+
+  function sanitize(value) {
+    var cleaned = String(value || '').replace(/[\r\n\t]/g, '').replace(/[^\S ]+/g, '');
+    if (cleaned.length > MAX_CHARS) cleaned = cleaned.slice(0, MAX_CHARS);
+    return cleaned;
+  }
+
+  function colourName(hex) {
+    for (var i = 0; i < COLOURS.length; i++) {
+      if (COLOURS[i].hex.toLowerCase() === String(hex).toLowerCase()) return COLOURS[i].name;
+    }
+    return hex;
+  }
+
+  function hexToRgb(hex) {
+    var h = String(hex).replace('#', '');
+    if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+  }
+
+  function rgbToHex(rgb) {
+    return '#' + rgb.map(function (v) {
+      var n = Math.max(0, Math.min(255, Math.round(v)));
+      return (n < 16 ? '0' : '') + n.toString(16);
+    }).join('');
+  }
+
+  function mix(hex, other, t) {
+    var a = hexToRgb(hex);
+    var b = hexToRgb(other);
+    return rgbToHex([
+      a[0] + (b[0] - a[0]) * t,
+      a[1] + (b[1] - a[1]) * t,
+      a[2] + (b[2] - a[2]) * t
+    ]);
+  }
+
+  function relLum(hex) {
+    var rgb = hexToRgb(hex).map(function (v) {
+      v /= 255;
+      return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+  }
+
+  function contrastRatio(a, b) {
+    var L1 = relLum(a);
+    var L2 = relLum(b);
+    var hi = Math.max(L1, L2);
+    var lo = Math.min(L1, L2);
+    return (hi + 0.05) / (lo + 0.05);
+  }
+
+  function nameFits(svg, name) {
+    if (!name) return true;
+    var measurer = svg && svg.querySelector('[data-mockup-measure]');
+    if (!measurer) return name.length <= MAX_CHARS;
+    var display = displayName(name);
+    measurer.textContent = display;
+    measurer.setAttribute('font-size', String(MIN_FONT));
+    measurer.setAttribute('font-family', VIEW_FONT);
+    measurer.setAttribute('font-weight', '400');
+    try {
+      return measurer.getComputedTextLength() <= TEXT_MAX_WIDTH;
+    } catch (e) {
+      return name.length <= MAX_CHARS;
+    }
+  }
+
+  function displayName(name) {
+    // Use dotless i/j so a small heart can sit where the tittle would be.
+    return String(name).replace(/i/g, '\u0131').replace(/j/g, '\u0237');
+  }
+
+  function fitSize(measurer, display) {
+    measurer.textContent = display;
+    measurer.setAttribute('font-family', VIEW_FONT);
+    measurer.setAttribute('font-weight', '400');
+    measurer.setAttribute('font-size', String(MAX_FONT));
+    var length = 0;
+    try { length = measurer.getComputedTextLength(); } catch (e) { length = display.length * MAX_FONT * 0.6; }
+    if (length <= TEXT_MAX_WIDTH) return MAX_FONT;
+    var size = Math.floor(MAX_FONT * (TEXT_MAX_WIDTH / length));
+    return Math.max(MIN_FONT, size);
+  }
+
+  function paintTag(svg, state) {
+    if (!svg) return;
+    var body = svg.querySelector('[data-mockup-body]');
+    var shade = svg.querySelector('[data-mockup-shade]');
+    var lightStop = svg.querySelector('[data-mockup-stop-light]');
+    var midStop = svg.querySelector('[data-mockup-stop-mid]');
+    var darkStop = svg.querySelector('[data-mockup-stop-dark]');
+    var textFace = svg.querySelector('[data-mockup-text]');
+    var textSide = svg.querySelector('[data-mockup-text-side]');
+    var measurer = svg.querySelector('[data-mockup-measure]');
+    var hearts = svg.querySelector('[data-mockup-hearts]');
+    var extrusion = svg.querySelector('[data-mockup-ex-color]');
+
+    var light = mix(state.tag, '#ffffff', 0.18);
+    var dark = mix(state.tag, '#000000', 0.16);
+    if (lightStop) lightStop.setAttribute('stop-color', light);
+    if (midStop) midStop.setAttribute('stop-color', state.tag);
+    if (darkStop) darkStop.setAttribute('stop-color', dark);
+    if (body) body.setAttribute('fill', 'url(#mockup-body-grad)');
+    if (shade) shade.setAttribute('fill', dark);
+
+    var sideCol = mix(state.text, '#000000', 0.18);
+    if (state.text.toLowerCase() === '#f8f8f6' || state.text.toLowerCase() === '#ffffff') {
+      sideCol = '#d8d2ce';
+    }
+    if (extrusion) extrusion.setAttribute('flood-color', sideCol);
+
+    var raw = state.name;
+    var display = displayName(raw);
+    var size = display ? fitSize(measurer || textFace, display) : MAX_FONT;
+
+    [textFace, textSide].forEach(function (node) {
+      if (!node) return;
+      node.textContent = display;
+      node.setAttribute('font-size', String(size));
+      node.setAttribute('font-family', VIEW_FONT);
+      node.setAttribute('font-weight', '400');
+      node.setAttribute('fill', display ? state.text : 'transparent');
+    });
+
+    var nfc = svg.querySelector('[data-mockup-nfc]');
+    if (nfc) {
+      nfc.textContent = 'NFC - TAP ME';
+      nfc.setAttribute('fill', state.text);
+      nfc.setAttribute('font-family', VIEW_FONT);
+    }
+
+    if (hearts) {
+      while (hearts.firstChild) hearts.removeChild(hearts.firstChild);
+      if (display && textFace) {
+        var scale = Math.max(4.6, size * 0.10);
+        for (var i = 0; i < raw.length; i++) {
+          if (raw[i] !== 'i' && raw[i] !== 'j') continue;
+          var pos;
+          try { pos = textFace.getStartPositionOfChar(i); } catch (e) { continue; }
+          var end;
+          try { end = textFace.getEndPositionOfChar(i); } catch (e) { end = pos; }
+          var cx = (pos.x + end.x) / 2;
+          // Text uses dominant-baseline="middle"; sit the heart just above the stem, like a tittle.
+          var cy = pos.y - size * 0.28;
+          var heart = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          heart.setAttribute('d', heartPath(cx, cy, scale));
+          heart.setAttribute('fill', state.text);
+          hearts.appendChild(heart);
+        }
+      }
+    }
+  }
+
+  function heartPath(cx, cy, s) {
+    var p = function (x, y) {
+      return (cx + x * s).toFixed(2) + ',' + (cy + y * s).toFixed(2);
+    };
+    return 'M' + p(0, -0.15) +
+      ' C' + p(0.35, -0.55) + ' ' + p(0.95, -0.2) + ' ' + p(0.95, 0.2) +
+      ' C' + p(0.95, 0.55) + ' ' + p(0.4, 0.9) + ' ' + p(0, 1.2) +
+      ' C' + p(-0.4, 0.9) + ' ' + p(-0.95, 0.55) + ' ' + p(-0.95, 0.2) +
+      ' C' + p(-0.95, -0.2) + ' ' + p(-0.35, -0.55) + ' ' + p(0, -0.15) + ' Z';
+  }
 })();
 </script>
 
