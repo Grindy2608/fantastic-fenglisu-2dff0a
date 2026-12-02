@@ -855,9 +855,12 @@ document.addEventListener('DOMContentLoaded', function() {
         <circle cx="218.4" cy="59.8" r="1.7" fill="#fff" opacity="0.42"/>
 
         <g filter="url(#mockup-letter-raise)">
-          <text data-mockup-text x="220" y="152" text-anchor="middle" dominant-baseline="middle"
-                font-family="'Bagel Fat One', 'Fredoka One', Nunito, sans-serif" font-weight="400" font-size="78"
+          <text data-mockup-text x="220" y="146" text-anchor="middle" dominant-baseline="middle"
+                font-family="'Bagel Fat One', 'Fredoka One', Nunito, sans-serif" font-weight="400" font-size="72"
                 fill="#f8f8f6" letter-spacing="-0.5">Pip</text>
+          <text data-mockup-nfc x="220" y="214" text-anchor="middle" dominant-baseline="middle"
+                font-family="'Bagel Fat One', 'Fredoka One', Nunito, sans-serif" font-weight="400" font-size="22"
+                fill="#f8f8f6">NFC - TAP ME</text>
         </g>
         <g data-mockup-hearts></g>
         <text data-mockup-measure x="-400" y="-400" font-family="'Bagel Fat One', 'Fredoka One', Nunito, sans-serif"
@@ -1641,7 +1644,7 @@ document.addEventListener('DOMContentLoaded', function() {
 (function () {
   var MAX_CHARS = 12;
   var MIN_FONT = 26;
-  var MAX_FONT = 78;
+  var MAX_FONT = 72;
   var TEXT_MAX_WIDTH = 268;
   var VIEW_FONT = "'Bagel Fat One', 'Fredoka One', 'Nunito', sans-serif";
 
@@ -1720,7 +1723,7 @@ document.addEventListener('DOMContentLoaded', function() {
         var tagName = colourName(state.tag);
         var textName = colourName(state.text);
         var shown = state.name || 'your dog';
-        label.textContent = 'Preview of a ' + tagName.toLowerCase() + ' bone tag with the name ' + shown + ' in ' + textName.toLowerCase() + '.';
+        label.textContent = 'Preview of a ' + tagName.toLowerCase() + ' bone tag with the name ' + shown + ' in ' + textName.toLowerCase() + ', and the line NFC - TAP ME.';
       }
       if (contrastNote) {
         var low = contrastRatio(state.tag, state.text) < 2;
@@ -1901,6 +1904,13 @@ document.addEventListener('DOMContentLoaded', function() {
       node.setAttribute('font-weight', '400');
       node.setAttribute('fill', display ? state.text : 'transparent');
     });
+
+    var nfc = svg.querySelector('[data-mockup-nfc]');
+    if (nfc) {
+      nfc.textContent = 'NFC - TAP ME';
+      nfc.setAttribute('fill', state.text);
+      nfc.setAttribute('font-family', VIEW_FONT);
+    }
 
     if (hearts) {
       while (hearts.firstChild) hearts.removeChild(hearts.firstChild);
