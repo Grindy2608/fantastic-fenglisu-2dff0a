@@ -95,6 +95,142 @@
     .landing-feats { list-style: none; }
     .landing-feats li { font-size: 14px; font-weight: 700; color: var(--brown); margin: 7px 0; }
     .landing-cta { text-align: center; padding: 6px 18px 20px; }
+
+    /* ── Pip shop (Buy Now) ────────────────────────────────
+       Add this CSS to the existing <style> block in index.html.
+       Uses the same colour tokens, Nunito / Fredoka One, and .btn styles.
+       Does not change screen routing or ?id= behaviour. */
+
+    .landing-cta .btn { width: auto; display: inline-block; margin-bottom: 0; }
+
+    #buy { scroll-margin-top: 12px; }
+
+    .shop-intro {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--brown-mid);
+      margin: 0 0 14px;
+      line-height: 1.45;
+    }
+
+    .shop-single {
+      display: flex;
+      justify-content: center;
+    }
+
+    .shop-card {
+      background: var(--card);
+      border: 3px solid var(--brown);
+      border-radius: var(--r);
+      box-shadow: 4px 4px 0 var(--brown);
+      padding: 18px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 340px;
+      text-align: center;
+    }
+
+    .shop-art {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 140px;
+      margin-bottom: 12px;
+      border-radius: 12px;
+      background: var(--teal-lt);
+    }
+
+    .shop-card h3 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 22px;
+      color: var(--brown);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .shop-price {
+      font-family: 'Fredoka One', cursive;
+      font-size: 32px;
+      color: var(--teal-dk);
+      letter-spacing: 0.3px;
+      margin: 0 0 8px;
+    }
+
+    .shop-offer {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--teal-dk);
+      line-height: 1.4;
+      margin: -2px 0 10px;
+    }
+
+    .shop-legal {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--brown-mid);
+      line-height: 1.4;
+      margin: 12px 0 0;
+      text-align: center;
+    }
+
+    .shop-blurb {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--brown);
+      line-height: 1.4;
+      margin-bottom: 14px;
+      flex: 1;
+    }
+
+    .buy-btn {
+      margin-bottom: 0;
+    }
+
+    .buy-btn.is-pending,
+    .buy-btn[aria-disabled="true"] {
+      background: #efe4cf;
+      color: var(--brown-mid);
+      box-shadow: 3px 3px 0 rgba(53,24,5,.18);
+      border-color: rgba(53,24,5,.35);
+      cursor: not-allowed;
+      filter: none;
+      pointer-events: none;
+    }
+
+    .buy-btn.is-pending:hover,
+    .buy-btn.is-pending:active,
+    .buy-btn[aria-disabled="true"]:hover,
+    .buy-btn[aria-disabled="true"]:active {
+      transform: none;
+      box-shadow: 3px 3px 0 rgba(53,24,5,.18);
+      filter: none;
+    }
+
+    .shop-pending-note {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--brown-mid);
+      line-height: 1.4;
+      margin: 12px 0 0;
+      padding: 10px 12px;
+      background: var(--gold-lt);
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .shop-pending-note[hidden] { display: none; }
+
+    .shop-contact {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--brown-mid);
+      text-align: center;
+      margin: 14px 0 0;
+    }
+
+    .shop-contact a { color: var(--teal-dk); font-weight: 900; text-decoration: none; }
+
     .buy-price {
       font-family: 'Fredoka One', cursive;
       font-size: 22px;
@@ -910,7 +1046,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <p class="buy-price">£14.99</p>
     <p class="buy-included">UK delivery included</p>
     <p class="buy-snacks">Comes with some snacks for your little one, no matter how unlittle they are.</p>
-    <a href="mailto:pipknowstheway@gmail.com?subject=I%20want%20a%20Pip%20Tag" class="btn btn-coral" style="font-size:17px;padding:14px 34px">Get your Pip Tag</a>
+    <a href="#buy" class="btn btn-coral" style="font-size:17px;padding:14px 34px">Get your Pip Tag</a>
   </div>
 
   <div class="landing-card">
@@ -930,6 +1066,33 @@ document.addEventListener('DOMContentLoaded', function() {
       <li>🚨 Lost Mode — flips the tag into "help me get home"</li>
       <li>🔒 Private by design — you choose what's shown</li>
     </ul>
+  </div>
+
+  <div id="buy" class="landing-card">
+    <h2>Get your Pip Tag</h2>
+    <p class="shop-intro">A 3D-printed PETG dog ID tag with NFC and a QR code. You claim the tag with the activation code in the pack. Lost Mode, finder alerts and health reminders are included.</p>
+
+    <div class="shop-single">
+      <article class="shop-card" data-product="tag">
+        <div class="shop-art" aria-hidden="true">
+          <svg width="100" height="112" viewBox="0 0 100 112" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="50" cy="98" rx="24" ry="5.5" fill="rgba(53,24,5,.12)"/>
+            <path d="M30 20c0-9 9-16 20-16s20 7 20 16v8h6c7 0 12 6 12 13v38c0 13-11 23-38 23S12 83 12 70V41c0-7 5-13 12-13h6v-8z" fill="#20b090" stroke="#351805" stroke-width="3" stroke-linejoin="round"/>
+            <circle cx="50" cy="18" r="6" fill="#fffdf2" stroke="#351805" stroke-width="2.5"/>
+            <text x="50" y="72" text-anchor="middle" font-family="Fredoka One, Nunito, sans-serif" font-size="20" fill="#fffdf2" stroke="#351805" stroke-width="0.8" paint-order="stroke fill">PIP</text>
+          </svg>
+        </div>
+        <h3>Pip Tag</h3>
+        <p class="shop-price"><span data-shop-price="tag">£17.99</span></p>
+        <p class="shop-offer"><span data-shop-offer="tag">£17.99 once. No app. No subscription. Free UK delivery.</span></p>
+        <p class="shop-blurb">A two-colour tag — you choose the body colour and the text colour. NFC and QR, ready to clip on a collar.</p>
+        <a class="btn buy-btn is-pending" data-shop-buy="tag" aria-disabled="true">Payment not set up yet</a>
+      </article>
+    </div>
+
+    <p class="shop-pending-note" data-shop-pending-note>This button will not take payment yet. A real Stripe payment link needs to be added first — until then this is only a placeholder.</p>
+    <p class="shop-contact">Questions? <a href="mailto:pipknowstheway@gmail.com?subject=I%20want%20a%20Pip%20Tag">Email us</a></p>
+    <p class="shop-legal">In Northern Ireland, a Pip Tag does not replace a legal name-and-address collar ID.</p>
   </div>
 
   <div class="landing-cta">
@@ -1964,6 +2127,104 @@ document.addEventListener('DOMContentLoaded', function() {
       ' C' + p(-0.4, 0.9) + ' ' + p(-0.95, 0.55) + ' ' + p(-0.95, 0.2) +
       ' C' + p(-0.95, -0.2) + ' ' + p(-0.35, -0.55) + ' ' + p(0, -0.15) + ' Z';
   }
+})();
+</script>
+
+<script>
+/* ── Pip shop config ──────────────────────────────────
+   This is the one place to change the price and to drop in
+   a Stripe Payment Link later.
+
+   One product: a two-colour Pip Tag (body colour + text colour).
+   Online price: £17.99 (James, 2 Dec 2026). Free UK delivery.
+   It does not read or write ?id=, and it does not change screen routing. */
+
+(function () {
+  var PIP_SHOP = {
+    currencySymbol: '£',
+    prices: {
+      tag: '17.99'
+    },
+    stripeLinks: {
+      tag: 'https://buy.stripe.com/aFabJ1bqKaC08Pa6LbenS01'
+    }
+  };
+
+  window.PIP_SHOP = PIP_SHOP;
+
+  function formatPrice(key) {
+    var value = PIP_SHOP.prices[key];
+    if (value == null || value === '') return '';
+    return PIP_SHOP.currencySymbol + value;
+  }
+
+  function liveLink(key) {
+    var url = (PIP_SHOP.stripeLinks[key] || '').trim();
+    if (!url) return '';
+    // Only accept a real https URL. Empty strings and placeholders stay disabled.
+    if (!/^https:\/\//i.test(url)) return '';
+    if (/^https:\/\/(example\.com|localhost)\b/i.test(url)) return '';
+    return url;
+  }
+
+  function offerLine(key) {
+    var label = formatPrice(key);
+    if (!label) return '';
+    return label + ' once. No app. No subscription. Free UK delivery.';
+  }
+
+  function paintPrices() {
+    var nodes = document.querySelectorAll('[data-shop-price]');
+    for (var i = 0; i < nodes.length; i++) {
+      var key = nodes[i].getAttribute('data-shop-price');
+      var label = formatPrice(key);
+      if (label) nodes[i].textContent = label;
+    }
+    var offers = document.querySelectorAll('[data-shop-offer]');
+    for (var j = 0; j < offers.length; j++) {
+      var offerKey = offers[j].getAttribute('data-shop-offer');
+      var line = offerLine(offerKey);
+      if (line) offers[j].textContent = line;
+    }
+  }
+
+  function paintButtons() {
+    var buttons = document.querySelectorAll('[data-shop-buy]');
+    var readyCount = 0;
+    for (var i = 0; i < buttons.length; i++) {
+      var btn = buttons[i];
+      var key = btn.getAttribute('data-shop-buy');
+      var url = liveLink(key);
+      var price = formatPrice(key);
+      if (url) {
+        readyCount += 1;
+        btn.setAttribute('href', url);
+        btn.setAttribute('rel', 'noopener noreferrer');
+        btn.classList.remove('is-pending');
+        btn.removeAttribute('aria-disabled');
+        btn.textContent = price ? ('Buy now — ' + price) : 'Buy now';
+      } else {
+        btn.removeAttribute('href');
+        btn.classList.add('is-pending');
+        btn.setAttribute('aria-disabled', 'true');
+        btn.textContent = 'Payment not set up yet';
+        btn.addEventListener('click', function (e) {
+          e.preventDefault();
+        });
+      }
+    }
+    var notes = document.querySelectorAll('[data-shop-pending-note]');
+    for (var j = 0; j < notes.length; j++) {
+      if (readyCount === buttons.length && buttons.length > 0) {
+        notes[j].setAttribute('hidden', '');
+      } else {
+        notes[j].removeAttribute('hidden');
+      }
+    }
+  }
+
+  paintPrices();
+  paintButtons();
 })();
 </script>
 
